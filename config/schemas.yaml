@@ -1,0 +1,25 @@
+# Naming schemas for the PDF renamer.
+# Available placeholders:
+#   {hersteller} {geraetetyp} {modell} {doktyp} {titel} {sprache} {datum}
+# Missing values are replaced with an empty string and multiple consecutive
+# separators are collapsed.
+schemas:
+  - name: "Hersteller-Basis"
+    template: "{hersteller}_{geraetetyp}_{modell}_{doktyp}"
+    description: "Klassisch für Geräte-Handbücher und Datenblätter"
+
+  - name: "Datum zuerst"
+    template: "{datum}_{hersteller}_{titel}"
+    description: "Chronologisch sortierbar, gut für Rechnungen/Schriftverkehr"
+
+  - name: "Freier Titel"
+    template: "{titel}"
+    description: "Nur der vom LLM generierte Kurztitel, keine feste Struktur"
+
+  - name: "Kompakt"
+    template: "{hersteller}-{modell}"
+    description: "Minimal, nur Hersteller und Modell"
+
+  - name: "Vollständig"
+    template: "{hersteller}_{geraetetyp}_{modell}_{doktyp}_{sprache}"
+    description: "Maximalinformation inkl. Sprache"

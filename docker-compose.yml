@@ -1,0 +1,23 @@
+services:
+  pdf-renamer:
+    build: .
+    container_name: pdf-renamer
+    restart: unless-stopped
+    ports:
+      - "${GRADIO_PORT:-7860}:7860"
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:32b-instruct}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-180}
+      OCR_ENABLED: ${OCR_ENABLED:-true}
+      OCR_MIN_TEXT_LENGTH: ${OCR_MIN_TEXT_LENGTH:-200}
+      MAX_PAGES_FOR_CLASSIFICATION: ${MAX_PAGES_FOR_CLASSIFICATION:-3}
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: 7860
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ${HOST_INPUT_DIR:-./inbox}:/app/inbox
+      - ${HOST_OUTPUT_DIR:-./outbox}:/app/outbox
+      - ./config:/app/config:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
